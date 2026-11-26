@@ -42,7 +42,7 @@ orquestrador — custo = tentativas × turnos × paralelismo; o limite de cota r
   precisa de LLM ou basta script / modelo de decisão (triagem em lote, a partir de ~20 itens)? vale
   sub-agente? qual categoria (leve/forte/mais forte)? qual nível de esforço? como testar antes de baixar?
   Resumo: **mecânico e busca ampla** → leve (nível alto se a tarefa é longa ou tem regra estrita);
-  **construir** e **conferir** (conferidores, `revisor-query`, `testador-web`, `critico`) → forte: conferência
+  **construir** e **conferir** (conferidores, `revisor-query`, `revisor-seguranca`, `testador-web`, `critico`) → forte: conferência
   errada custa mais que o modelo; **julgar o todo** → o mais forte, com menos frequência (a cada N rodadas).
 - **Meça o gasto por papel** (bloco B13, `skills/prompt-blocks/blocks/b13-orcamento-tokens.md`) e baixe nível ou modelo só depois de uma volta de teste que não piore
   a nota nem traga falha nova.
@@ -66,9 +66,11 @@ orquestrador — custo = tentativas × turnos × paralelismo; o limite de cota r
 | `conferidor-tela` | confere na tela do sistema, só olhando | clicar em ação que altera dado; abrir abas em paralelo |
 | `testador-web` | usa a sua aplicação de verdade: fluxos, erros, dados, larguras, acessibilidade, visual e marcas de IA, com prova | gravar em produção; consertar código; dar nota; rodar 2 no mesmo navegador em paralelo |
 | `revisor-query` | plano de execução, índice e resultado antes × depois | aprovar sem medir |
+| `revisor-seguranca` | revisa a segurança de um item sensível com fontes vigentes e prova; VULNERABILIDADE bloqueia, HARDENING aparece sem bloquear (bloco B15) | consertar; imprimir segredo; mandar código ou domínio a serviço externo sem ok |
 | `triador` | classifica muitos itens (≥ 20) contra rótulos fechados, com máscara e lista de revisão; usa o modelo de decisão do usuário se houver | escrever o texto final; mandar dado pessoal sem máscara; decidir caso de confiança baixa |
 
 Loop padrão de qualidade: **verificador-previo (item não trivial) → construtor → testador-web (se for web) → crítico → (corrige) → testador-web → crítico … até passar ou bater o teto**
+Item sensível (B15): `revisor-seguranca` entra depois do construtor e do testador-web e antes do crítico, também depois de cada correção. Auditoria de projeto: uma chamada do `revisor-seguranca` por repositório, ou por módulo com mais de ~50 rotas.
 
 Loop de conserto (bug relatado): **conferidor-dados reproduz o defeito na fonte → verificador-previo com
 varredura de defeito irmão → construtor → testador-web na tela do relato e nas vizinhas → crítico**.

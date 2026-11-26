@@ -1,6 +1,6 @@
 # Modo Orquestração
 
-> Blocos citados (B1-B14) ficam em `../../prompt-blocks/blocks/` (catálogo: `../../prompt-blocks/SKILL.md`; blocos pessoais em `blocks/local/`).
+> Blocos citados (B1-B15) ficam em `../../prompt-blocks/blocks/` (catálogo: `../../prompt-blocks/SKILL.md`; blocos pessoais em `blocks/local/`).
 
 Para pedidos **multi-agente/multi-etapa** (dashboard multi-aba, ETL, N frentes), o formato padrão é
 **UM prompt em prosa, na voz do usuário: 3 parágrafos curtos, alvo 120 a 250 palavras, teto ~300**. Molde de

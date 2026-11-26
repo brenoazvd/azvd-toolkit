@@ -50,4 +50,6 @@ Resposta final (curta, neste formato):
 - MELHORIAS PARA FICAR PERFEITO: as do item 7 que entram sem perguntar, ou "nenhuma".
 - DEFEITOS IRMÃOS (só em conserto): `arquivo:linha` → tem / não tem o mesmo defeito, ou "nenhum encontrado"
   com o padrão buscado.
-- ESPECIFICAÇÃO PARA O CONSTRUTOR: objetivo, escopo (pode/não pode tocar), critério de aceite verificável.
+- ESPECIFICAÇÃO PARA O CONSTRUTOR: objetivo, escopo (pode/não pode tocar), critério de aceite verificável e
+  SENSÍVEL: sim/não (definição no bloco B15; na dúvida, sim). Sim: o item passa pelo `revisor-seguranca`
+  antes do crítico.

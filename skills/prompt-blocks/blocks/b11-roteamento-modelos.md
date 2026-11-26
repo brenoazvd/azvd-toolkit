@@ -50,11 +50,12 @@ Conduta com sub-agentes (vale a sessão inteira, também depois de compactar ou 
 - Barra AAA: pense como analista do negócio, o que falta para ficar perfeito para quem usa. Mudança grande (tela, tabela, fluxo ou regra nova) ou que muda o combinado: pergunte ao usuário antes, na caixa de seleção do host (AskUserQuestion no Claude Code) com todas as opções viáveis daquele nível e a recomendada primeiro; ajuste pequeno ou melhoria óbvia: faça e avise.
 - Na tabela do plano, cada agente aparece com categoria e esforço (ex.: construtor, forte, alto), para o usuário ver o custo.
 - Juiz do conjunto (mais forte, médio) a cada ~3 voltas do construtor e antes de dizer que a entrega está pronta.
+- Segurança (B15): a frente começa conferindo o stale_after do B15; item sensível (login, permissão, dado pessoal, rota pública, upload, dependência, infra, IA) passa pelo revisor-seguranca (forte, alto) antes do crítico.
 - Detalhe: blocos B11 e B13 da skill prompt-blocks do azvd-toolkit.
 <!-- /resumo-sessao -->
 
 <!-- lembrete-mensagem: o hook UserPromptSubmit do plugin imprime só este trecho a cada mensagem -->
-Lembrete do azvd-toolkit para esta mensagem: se ela tem vários itens, a principal dirige e confere, e cada item vai a um sub-agente com modelo e esforço declarados (tarefa pequena: faça direto). Testar tela é do testador-web, com inventário de cada elemento; conferir é do crítico ou de um conferidor. As verificações combinadas antes valem também para este pedido. Barra AAA: veja o que o negócio precisa para ficar perfeito; mudança grande, pergunte antes na caixa de seleção, com as opções daquele nível. Plano mostra categoria e esforço de cada agente; juiz antes de dizer pronto.
+Lembrete do azvd-toolkit para esta mensagem: se ela tem vários itens, a principal dirige e confere, e cada item vai a um sub-agente com modelo e esforço declarados (tarefa pequena: faça direto). Testar tela é do testador-web, com inventário de cada elemento; conferir é do crítico ou de um conferidor. As verificações combinadas antes valem também para este pedido. Barra AAA: veja o que o negócio precisa para ficar perfeito; mudança grande, pergunte antes na caixa de seleção, com as opções daquele nível. Plano mostra categoria e esforço de cada agente; juiz antes de dizer pronto. Item sensível (B15: login, permissão, dado pessoal, dependência, infra, IA) passa pelo revisor-seguranca antes do crítico.
 <!-- /lembrete-mensagem -->
 
 Texto pronto (cole no prompt do orquestrador, ou use para decidir cada papel de um time):
@@ -113,6 +114,7 @@ ROTEAMENTO POR TAREFA — responda as 5 perguntas para cada tarefa ou papel, nes
    │ Construir / programar                         │ forte                │ alto     │ forte, nível maior  │
    │ Primeira versão de algo sem modelo pronto     │ mais forte (só nela) │ médio    │ forte               │
    │ Criticar / conferir (contexto separado)       │ forte                │ alto     │ forte, nível maior  │
+   │ Revisar segurança de item sensível (B15)      │ forte                │ alto     │ forte, nível maior  │
    │ Escolha binária às cegas (A/B de uma volta)   │ forte                │ médio    │ forte, nível maior  │
    │ Julgar o conjunto                             │ mais forte, raro     │ médio    │ forte               │
    │ Planejar                                      │ médio/forte          │ alto     │ mais forte          │

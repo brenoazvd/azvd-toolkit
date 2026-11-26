@@ -6,14 +6,14 @@ Este é o **azvd-toolkit**: um toolkit open-source de skills para trabalhar com 
 
 ## O que é este repo
 
-6 skills adaptativas que qualquer agente (Claude Code, agy, Codex, Cursor, Hermes) pode usar, e 9 sub-agentes (`agents/`) para o Claude Code:
+6 skills adaptativas que qualquer agente (Claude Code, agy, Codex, Cursor, Hermes) pode usar, e 10 sub-agentes (`agents/`) para o Claude Code:
 
 | Skill | Função |
 |---|---|
 | `skills/skill-router` | Aponta qual skill/agente resolve um pedido (roda quando o usuário cita /skill-router) |
 | `skills/orchestrator` | Encadeia skills e monta o time de agentes com custo controlado |
 | `skills/prompt-forge` | Forja prompts por entrevista: cada tipo (Criação/Código/Análise/Orquestração/Texto) tem um Modo que gera o prompt pronto (filosofia Gauntlet Loop) |
-| `skills/prompt-blocks` | Protocolo de colheita de blocos de prompt (filtro F1-F5, OKF) + biblioteca B1-B14 |
+| `skills/prompt-blocks` | Protocolo de colheita de blocos de prompt (filtro F1-F5, OKF) + biblioteca B1-B15 |
 | `skills/graph-engineering` | Knowledge graphs + task graphs (orquestração multi-agente), PT-BR |
 | `skills/self-learning` | Colhe lições de sessão e atualiza as skills (com gate de permissão) |
 
@@ -27,6 +27,7 @@ Este é o **azvd-toolkit**: um toolkit open-source de skills para trabalhar com 
 | `conferidor-tela` | confere na tela de um sistema web, só olhando | forte · medium |
 | `testador-web` | testa a sua aplicação no navegador: fluxos, erros, dados, larguras, acessibilidade, visual e marcas de IA, com prova | forte · high |
 | `revisor-query` | plano, índice e resultado antes × depois de uma query | forte · high |
+| `revisor-seguranca` | revisa a segurança de um item sensível com fontes vigentes e prova (bloco B15), antes do crítico | forte · high |
 | `triador` | classifica, filtra ou ranqueia muitos itens (≥ 20) contra rótulos fechados, com máscara de dado pessoal e lista de revisão | leve · high |
 
 ## Como as skills se organizam (arquitetura)
