@@ -65,6 +65,14 @@ const primeiro = (r) => r.saida.resultados[0]
   assert.match(r.prompts.construtor[1], /botão sem foco visível/)
 }
 
+// (a5) COM FALHAS só externa para na volta 1 como BLOQUEADO, sem gastar outra volta
+{
+  const r = await rodar({ maxVoltas: 3, itens: [item({ tela: true })] }, { crit: { nota: 6, aprovado: false, defeitos: ['404 do CDN de outro time'] }, teste: { resultado: 'COM FALHAS', falhas: ['404 do CDN de outro time'], provas: [], soExternas: true } })
+  assert.equal(primeiro(r).status, 'BLOQUEADO')
+  assert.equal(r.prompts.construtor.length, 1)
+  assert.match(r.prompts['verificador-previo'][0], /sha256/)
+}
+
 // (a3) aprovado traz o veredito de segurança no topo (o juiz não recebe o histórico)
 {
   const r = await rodar({ itens: [item({ sensivel: true })] }, { seg: { decisao: 'PASSA COM HARDENING', achados: [] } })

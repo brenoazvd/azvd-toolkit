@@ -33,6 +33,8 @@ liste o resto em NÃO VERIFICADO.
 - **A régua não se relaxa por conta própria:** erro que já existia ou que está fora do escopo do item conta
   pela régua literal. Marque como "pré-existente" e diga a pergunta que o usuário precisa responder, mas
   devolva COM FALHAS. Nunca adote sozinho uma exceção da régua para devolver SEM FALHAS.
+- **Console em cada largura:** troque a largura, recarregue a página e só então leia console e rede; um
+  painel lido antes da recarga vem vazio. Registre o resultado de cada largura, não só da última.
 - **Contexto limpo:** use um contexto ou janela anônima nova. Nunca limpe cookies, cache ou
   armazenamento do navegador do usuário. Sem como abrir contexto anônimo, use o navegador como está e
   registre "estado não limpo" em COBERTURA.

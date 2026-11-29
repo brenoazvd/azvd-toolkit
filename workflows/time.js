@@ -56,8 +56,9 @@ const S_TESTE = {
     resultado: { type: 'string', enum: ['SEM FALHAS', 'COM FALHAS', 'INCONCLUSIVO'] },
     falhas: { type: 'array', items: { type: 'string' } },
     provas: { type: 'array', items: { type: 'string' }, description: 'caminhos das capturas e saídas' },
+    soExternas: { type: 'boolean', description: 'true só se TODAS as falhas já existiam antes ou vêm de algo que o item não pode mexer (outro time, arquivo protegido, serviço de fora)' },
   },
-  required: ['resultado', 'falhas', 'provas'],
+  required: ['resultado', 'falhas', 'provas', 'soExternas'],
 }
 const S_SEG = {
   type: 'object',
@@ -109,7 +110,8 @@ async function rodarItem(item) {
 
   const verif = await agent(
     `Objetivo do conjunto: ${OBJETIVO}\nItem: ${nome}\nPedido do item: ${item.spec}\nRégua: ${REGUA}\n${irmaos(nome)}` +
-    `Verifique antes de construir e devolva a especificação final com critério de aceite verificável. ${SAIDA_CURTA}`,
+    `Verifique antes de construir e devolva a especificação final com critério de aceite verificável. ` +
+    `Se o pedido proíbe mexer em arquivos, rode agora o sha256 de cada um e ponha os valores na especificação, para o crítico comparar depois. ${SAIDA_CURTA}`,
     { label: etq('verificador-previo'), phase: 'Contexto', agentType: A('verificador-previo'), schema: S_VERIF })
   if (!verif) return { nome, status: 'ERRO', motivo: 'verificador-previo não respondeu' }
   if (verif.decisao === 'PARAR') return { nome, status: 'PARADO', motivo: verif.motivo }
@@ -163,6 +165,10 @@ async function rodarItem(item) {
     if (vereditos.teste === 'INCONCLUSIVO' || vereditos.seguranca === 'INCONCLUSIVO') {
       const quem = vereditos.teste === 'INCONCLUSIVO' ? 'testador-web' : 'revisor-seguranca'
       return { nome, status: 'BLOQUEADO', motivo: `${quem} INCONCLUSIVO: falta tela, login ou ambiente, ou a marcação tela/sensível está errada; pergunte ao usuário`, nota: crit.nota, ...vereditos, falhas: (teste && teste.falhas) || [], achados: (seg && seg.achados) || [], historico }
+    }
+    // Falha só externa (outro time, arquivo protegido, serviço de fora): outra volta gasta e não muda nada.
+    if (teste && teste.resultado === 'COM FALHAS' && teste.soExternas === true) {
+      return { nome, status: 'BLOQUEADO', motivo: 'testador-web COM FALHAS só por causa externa ao item; pergunte ao usuário quem corrige', nota: crit.nota, ...vereditos, falhas: teste.falhas, achados: (seg && seg.achados) || [], historico }
     }
 
     const anterior = historico.length > 1 ? historico[historico.length - 2].nota : -1
