@@ -30,6 +30,9 @@ liste o resto em NÃO VERIFICADO.
   externo (CDN, fonte, script de terceiro). Antes de dizer "zero erro de rede", liste os `src` e `href`
   externos da página e confira cada um com Playwright (`page.on('requestfailed')` e `response.status()`)
   ou `curl -o /dev/null -w "%{http_code}"`. Recurso com 4xx ou 5xx é FALHA, não INCONCLUSIVO.
+- **A régua não se relaxa por conta própria:** erro que já existia ou que está fora do escopo do item conta
+  pela régua literal. Marque como "pré-existente" e diga a pergunta que o usuário precisa responder, mas
+  devolva COM FALHAS. Nunca adote sozinho uma exceção da régua para devolver SEM FALHAS.
 - **Contexto limpo:** use um contexto ou janela anônima nova. Nunca limpe cookies, cache ou
   armazenamento do navegador do usuário. Sem como abrir contexto anônimo, use o navegador como está e
   registre "estado não limpo" em COBERTURA.
