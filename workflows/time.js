@@ -56,7 +56,7 @@ const S_TESTE = {
     resultado: { type: 'string', enum: ['SEM FALHAS', 'COM FALHAS', 'INCONCLUSIVO'] },
     falhas: { type: 'array', items: { type: 'string' } },
     provas: { type: 'array', items: { type: 'string' }, description: 'caminhos das capturas e saídas' },
-    soExternas: { type: 'boolean', description: 'true só se TODAS as falhas já existiam antes ou vêm de algo que o item não pode mexer (outro time, arquivo protegido, serviço de fora)' },
+    soExternas: { type: 'boolean', description: 'true se existe pelo menos uma falha e todas já existiam antes ou vêm de algo que o item não pode mexer (outro time, arquivo protegido, serviço de fora); sem falha nenhuma, false. Falha externa nunca é SEM FALHAS.' },
   },
   required: ['resultado', 'falhas', 'provas', 'soExternas'],
 }
@@ -150,7 +150,9 @@ async function rodarItem(item) {
     if (!crit) return { nome, status: 'ERRO', motivo: `critico não respondeu na volta ${volta}`, historico }
 
     // Portão no código (B15): o aprovado do crítico não basta; teste e segurança exigidos têm de passar.
-    const testeOk = !item.tela || (teste && teste.resultado === 'SEM FALHAS')
+    // Falha externa marcada pelo testador nunca aprova, mesmo que ele escreva SEM FALHAS (visto em run real).
+    const externa = !!(teste && teste.soExternas === true && (teste.falhas || []).length > 0)
+    const testeOk = !item.tela || (teste && teste.resultado === 'SEM FALHAS' && !externa)
     const segOk = !item.sensivel || (seg && ['PASSA', 'PASSA COM HARDENING'].includes(seg.decisao))
     const ok = !!crit.aprovado && !!testeOk && !!segOk
 
@@ -167,7 +169,7 @@ async function rodarItem(item) {
       return { nome, status: 'BLOQUEADO', motivo: `${quem} INCONCLUSIVO: falta tela, login ou ambiente, ou a marcação tela/sensível está errada; pergunte ao usuário`, nota: crit.nota, ...vereditos, falhas: (teste && teste.falhas) || [], achados: (seg && seg.achados) || [], historico }
     }
     // Falha só externa (outro time, arquivo protegido, serviço de fora): outra volta gasta e não muda nada.
-    if (teste && teste.resultado === 'COM FALHAS' && teste.soExternas === true) {
+    if (externa) {
       return { nome, status: 'BLOQUEADO', motivo: 'testador-web COM FALHAS só por causa externa ao item; pergunte ao usuário quem corrige', nota: crit.nota, ...vereditos, falhas: teste.falhas, achados: (seg && seg.achados) || [], historico }
     }
 

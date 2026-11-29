@@ -73,6 +73,18 @@ const primeiro = (r) => r.saida.resultados[0]
   assert.match(r.prompts['verificador-previo'][0], /sha256/)
 }
 
+// (a6) testador escreve SEM FALHAS mas marca falha externa: não aprova, vira BLOQUEADO (caso real)
+{
+  const r = await rodar({ itens: [item({ tela: true })] }, { teste: { resultado: 'SEM FALHAS', falhas: ['404 do CDN da marca'], provas: [], soExternas: true } })
+  assert.equal(primeiro(r).status, 'BLOQUEADO')
+}
+
+// (a7) SEM FALHAS sem falha nenhuma aprova, mesmo com soExternas true por engano
+{
+  const r = await rodar({ itens: [item({ tela: true })] }, { teste: { resultado: 'SEM FALHAS', falhas: [], provas: [], soExternas: true } })
+  assert.equal(primeiro(r).status, 'APROVADO')
+}
+
 // (a3) aprovado traz o veredito de segurança no topo (o juiz não recebe o histórico)
 {
   const r = await rodar({ itens: [item({ sensivel: true })] }, { seg: { decisao: 'PASSA COM HARDENING', achados: [] } })
