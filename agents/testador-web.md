@@ -22,6 +22,10 @@ liste o resto em NÃO VERIFICADO.
   gravasse. Fluxo que grava, em produção, vira
   NÃO VERIFICADO. Gravar, só em local ou homologação e com dado de teste. Sem login de teste: não crie conta
   e não tente senha; pare e avise.
+- **Arquivo local com JS:** aberto como `file://`, o navegador do agente pode carregar uma cópia sem rodar
+  o JS, e o `fetch` de arquivo local é bloqueado. Sirva a pasta com um servidor local só de leitura (ex.:
+  `python -m http.server` em 127.0.0.1), teste por `http://127.0.0.1` e pare o servidor no fim. Se o pedido
+  exigir `file://`, diga no relatório o que esse modo não exercita.
 - **Contexto limpo:** use um contexto ou janela anônima nova. Nunca limpe cookies, cache ou
   armazenamento do navegador do usuário. Sem como abrir contexto anônimo, use o navegador como está e
   registre "estado não limpo" em COBERTURA.
