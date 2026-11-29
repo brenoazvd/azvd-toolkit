@@ -7,7 +7,7 @@ primeiro **descubra se há referência**:
 
 1. **Extraia do pedido inicial** o máximo de slots (`[THING]`, `[REFERENCE]`, `[STACK]`, `[TIER]`,
    `[AREA_1]`/`[AREA_2]`) que já vieram na mensagem do usuário. Pergunte **apenas o que faltar**,
-   uma pergunta por vez — nunca re-pergunte o que já foi informado.
+   em lote (regra 1 da SKILL.md), nunca re-perguntando o que já foi informado.
 2. **Com referência real nomeada** (ex.: "nível Call of Duty", "como a Linear") → ative o **Modo
    Gauntlet Loop** (abaixo): pergunte os slots que faltam e **entregue o prompt B12 pronto**.
 3. **Sem referência nomeada** (ou o usuário recusa dar uma) → siga o fluxo Tarefa/Método/Meta

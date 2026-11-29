@@ -5,7 +5,7 @@
 Para pedidos de **texto** (artigo, email, resumo, thread), o prompt é um **brief de conteúdo** com
 formato explícito.
 
-Perguntas (uma por vez, extraia antes):
+Perguntas (em lote, regra 1 da SKILL.md; extraia antes):
 
 1. **Tom e público?** → formal/informal, técnico/leigo, para quem é.
 2. **Estrutura?** → seções, tamanho, formato (artigo, thread, email, resumo).

@@ -5,7 +5,7 @@
 Para pedidos de **análise** ("por que o KPI erra?", review de diff, investigação), o prompt é uma
 **investigação guiada** — nunca um "me explica isso" aberto.
 
-Perguntas (uma por vez, extraia antes):
+Perguntas (em lote, regra 1 da SKILL.md; extraia antes):
 
 1. **O que já foi verificado?** → para não refazer trabalho (vira a seção B3 no prompt).
 2. **Qual a fonte?** → onde está a verdade (DB, logs, código, dashboard, print do RM...).

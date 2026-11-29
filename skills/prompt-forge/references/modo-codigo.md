@@ -5,7 +5,7 @@
 Para pedidos de **código** (endpoint, componente, bugfix, refactor), o prompt final é um **contrato
 cirúrgico** — nunca um "faça isso e veja no que dá".
 
-Perguntas (uma por vez, extraia antes o que já veio):
+Perguntas (em lote, regra 1 da SKILL.md; extraia antes o que já veio):
 
 1. **Onde?** → repo/arquivos/paths que o agente pode tocar (e os que NÃO pode).
 2. **Qual o bug/feature?** → comportamento esperado vs atual (peça um caso de entrada→saída).
