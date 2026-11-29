@@ -81,6 +81,27 @@ o `juiz` entra quando há duas versões ou a cada N itens para ver o conjunto.
 Item novo entrando num loop que já roda: antes do construtor, faça o arranque do bloco B12
 (`skills/prompt-blocks/blocks/b12-gauntlet-loop.md`, seção "Item novo no meio do loop").
 
+### Como disparar o time
+
+- **Claude Code com a ferramenta Workflow:** item que justifica sub-agente e passa por 2 ou mais papéis
+  (construtor, testador, crítico, juiz) roda pelo workflow do plugin, chamando a ferramenta Workflow com
+  `name: "azvd-toolkit:time"` e `args: {objetivo, regua, itens: [{nome, spec, tela, sensivel}], maxVoltas}`
+  (`tela: true` liga a fase Captura e teste; `sensivel: true` liga a Segurança). A ordem das fases vale
+  por item e por volta (cada item percorre Contexto, Construir, Captura e teste, Segurança, Crítica; o Juiz
+  fecha o conjunto); itens em paralelo se intercalam no painel; o modelo e o esforço de cada papel vêm de `agents/`. Esta skill manda chamar o Workflow: é o pedido explícito que a ferramenta exige,
+  não espere o usuário dizer "use um workflow". Fluxo que o `time` não cobre (bug relatado, pesquisa,
+  conferência em lote): escreva um Workflow com uma fase por papel, na ordem do loop desta seção.
+- **Workflow não aparece** (nem na busca de ferramentas): a ferramenta pode estar desligada (padrão
+  no Pro: `/config`, linha "Dynamic workflows", ou `"enableWorkflows"` no `settings.json`) ou o modo não a
+  expõe (`-p`, sub-agente). Só em sessão interativa avise o usuário, uma vez, em uma linha; em `-p` ou
+  sub-agente não avise. Em qualquer caso siga com agentes avulsos na mesma ordem de fases.
+- **Item BLOQUEADO** no resultado do `time` (testador ou revisor INCONCLUSIVO): falta tela, login ou
+  ambiente, ou a marcação `tela`/`sensivel` está errada. Pergunte ao usuário; não rode de novo igual.
+- **Agente avulso** (ferramenta Agent) só para um único agente ou uma conferência pontual.
+- **Teto:** no máximo 2 workflows ao mesmo tempo (B13).
+- **Outros hosts (sem Workflow):** sub-agentes do próprio host, como antes.
+- Antes de disparar, mostre o plano (tabela papel, categoria, esforço), como já é regra.
+
 ## 4. Regras de parada
 
 - Cabe em **um prompt** → `prompt-forge`. Precisa de **N prompts** → task graph primeiro.

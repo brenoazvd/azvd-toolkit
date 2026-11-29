@@ -35,6 +35,7 @@ Este é o **azvd-toolkit**: um toolkit open-source de skills para trabalhar com 
 - `skills/<nome>/SKILL.md` — conteúdo de cada skill (fonte única). Curto (< 500 linhas); detalhe vai em
   `references/` (um nível só), como os Modos do `prompt-forge`.
 - `agents/<nome>.md` — sub-agentes do plugin (frontmatter: `model`, `effort`, `maxTurns`, ferramentas).
+- `workflows/time.js`: workflow do plugin (só Claude Code), roda como `azvd-toolkit:time`. A ordem das fases vale por item e por volta (cada item percorre Contexto, Construir, Captura e teste, Segurança, Crítica; o Juiz fecha o conjunto), com os agentes acima e no máximo 3 itens em paralelo (o teto de 2 do B13 é de workflows, não de itens); a skill `orchestrator` manda chamá-lo.
 - `skills/prompt-blocks/blocks/` — blocos de prompt em arquivos `.md` (1 bloco = 1 arquivo), estilo OKF.
 - `skills/prompt-blocks/blocks/local/` — **blocos pessoais do usuário, GITIGNORED, não versionado**.
 - `.claude-plugin/` — manifests do marketplace do Claude (só para instalação por marketplace; não é o conteúdo).

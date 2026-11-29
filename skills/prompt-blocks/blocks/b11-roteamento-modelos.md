@@ -43,7 +43,7 @@ Regra de custo do azvd-toolkit (B11 e B13), vale sem lembrete em toda tarefa com
 - Todo sub-agente com modelo e esforço declarados; se o usuário nomeou o modelo ou o nível, use o dele. Construir, criticar e conferir: forte em alto. Mecânico: leve em médio, alto se longo ou com regra que não pode falhar. Julgar o conjunto: mais forte em médio, raro. Esforço máximo só com teste que prove ganho.
 - No máximo 2 workflows ou voltas ao mesmo tempo (padrão do B13). 2 voltas seguidas sem melhora no mesmo item: pare e mude a abordagem.
 Conduta com sub-agentes (vale a sessão inteira, também depois de compactar ou retomar):
-- Vários itens: a sessão principal dirige. Cada item vai a um sub-agente e a principal confere a entrega; direto, só ler contexto, ajuste de uma linha e a resposta.
+- Vários itens: a sessão principal dirige. Cada item vai a um sub-agente e a principal confere a entrega; direto, só ler contexto, ajuste de uma linha e a resposta. No Claude Code, item com 2+ papéis (construir, testar, criticar, julgar): carregue a skill orchestrator e rode o workflow `azvd-toolkit:time` (fases na ordem, a skill é o pedido explícito); agente avulso só para um agente.
 - Testar tela é do testador-web (inventário de cada elemento); conferir é do crítico ou de um conferidor. A principal não testa sozinha.
 - Item com tela ou regra de negócio passa pelas verificações combinadas no prompt ou na demanda, não só pela de código.
 - Pedido novo do usuário no meio do trabalho entra no mesmo ciclo e nas mesmas verificações.
@@ -55,7 +55,7 @@ Conduta com sub-agentes (vale a sessão inteira, também depois de compactar ou 
 <!-- /resumo-sessao -->
 
 <!-- lembrete-mensagem: o hook UserPromptSubmit do plugin imprime só este trecho a cada mensagem -->
-Lembrete do azvd-toolkit para esta mensagem: se ela tem vários itens, a principal dirige e confere, e cada item vai a um sub-agente com modelo e esforço declarados (tarefa pequena: faça direto). Testar tela é do testador-web, com inventário de cada elemento; conferir é do crítico ou de um conferidor. As verificações combinadas antes valem também para este pedido. Barra AAA: veja o que o negócio precisa para ficar perfeito; mudança grande, pergunte antes na caixa de seleção, com as opções daquele nível. Plano mostra categoria e esforço de cada agente; juiz antes de dizer pronto. Item sensível (B15: login, permissão, dado pessoal, dependência, infra, IA) passa pelo revisor-seguranca antes do crítico.
+Lembrete do azvd-toolkit para esta mensagem: com vários itens, a principal dirige e confere, e cada item vai a um sub-agente com modelo e esforço declarados (tarefa pequena: faça direto). No Claude Code, pedido com 2+ papéis: carregue a skill orchestrator e rode o workflow `azvd-toolkit:time`. Testar tela é do testador-web, com inventário de cada elemento; conferir é do crítico ou de um conferidor. As verificações combinadas antes valem também para este pedido. Barra AAA: veja o que o negócio precisa para ficar perfeito; mudança grande, pergunte antes na caixa de seleção, com as opções daquele nível. Plano mostra categoria e esforço de cada agente; juiz antes de dizer pronto. Item sensível (B15: login, permissão, dado pessoal, dependência, infra, IA) passa pelo revisor-seguranca antes do crítico.
 <!-- /lembrete-mensagem -->
 
 Texto pronto (cole no prompt do orquestrador, ou use para decidir cada papel de um time):
