@@ -26,6 +26,10 @@ liste o resto em NÃO VERIFICADO.
   o JS, e o `fetch` de arquivo local é bloqueado. Sirva a pasta com um servidor local só de leitura (ex.:
   `python -m http.server` em 127.0.0.1), teste por `http://127.0.0.1` e pare o servidor no fim. Se o pedido
   exigir `file://`, diga no relatório o que esse modo não exercita.
+- **Erro de rede de outro domínio:** o painel do navegador do agente pode não registrar falha de recurso
+  externo (CDN, fonte, script de terceiro). Antes de dizer "zero erro de rede", liste os `src` e `href`
+  externos da página e confira cada um com Playwright (`page.on('requestfailed')` e `response.status()`)
+  ou `curl -o /dev/null -w "%{http_code}"`. Recurso com 4xx ou 5xx é FALHA, não INCONCLUSIVO.
 - **Contexto limpo:** use um contexto ou janela anônima nova. Nunca limpe cookies, cache ou
   armazenamento do navegador do usuário. Sem como abrir contexto anônimo, use o navegador como está e
   registre "estado não limpo" em COBERTURA.
