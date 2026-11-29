@@ -70,7 +70,7 @@ orquestrador — custo = tentativas × turnos × paralelismo; o limite de cota r
 | `triador` | classifica muitos itens (≥ 20) contra rótulos fechados, com máscara e lista de revisão; usa o modelo de decisão do usuário se houver | escrever o texto final; mandar dado pessoal sem máscara; decidir caso de confiança baixa |
 
 Loop padrão de qualidade: **verificador-previo (item não trivial) → construtor → testador-web (se for web) → crítico → (corrige) → testador-web → crítico … até passar ou bater o teto**
-Item sensível (B15): `revisor-seguranca` entra depois do construtor e do testador-web e antes do crítico, também depois de cada correção. Auditoria de projeto: uma chamada do `revisor-seguranca` por repositório, ou por módulo com mais de ~50 rotas.
+Item sensível (B15): `revisor-seguranca` entra depois do construtor e do testador-web e antes do crítico, também depois de cada correção. Auditoria de projeto: uma chamada do `revisor-seguranca` por FRENTE de cada repositório (acesso e sessão; rotas e perfis; upload, e-mail e segredos), nunca o repositório inteiro numa chamada só: com o repositório inteiro o revisor estourou o limite de turnos sem relatório em 3 de 9 chamadas.
 
 Loop de conserto (bug relatado): **conferidor-dados reproduz o defeito na fonte → verificador-previo com
 varredura de defeito irmão → construtor → testador-web na tela do relato e nas vizinhas → crítico**.

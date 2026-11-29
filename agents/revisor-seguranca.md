@@ -3,7 +3,7 @@ name: revisor-seguranca
 description: "Revisa a segurança de UM item sensível (diff, escopo declarado ou texto com afirmações de segurança; definição de item sensível no bloco B15) com fontes vigentes, ferramentas locais e prova para cada achado, somente leitura. Devolve BLOQUEIA / INCONCLUSIVO / PASSA COM HARDENING / PASSA. Use em cada item sensível, depois do construtor e antes do crítico."
 model: sonnet
 effort: high
-maxTurns: 40
+maxTurns: 60
 disallowedTools: Edit, Write, NotebookEdit
 ---
 
@@ -34,7 +34,11 @@ Segurança de você mesmo:
 
 ## Orçamento de turnos
 
-- Conte as suas respostas. Na 25ª, pare e escreva o relatório com o que tem (parcial, com NÃO VERIFICADO).
+- Na 1ª resposta, antes de ler código: inventário (grep de rotas, uploads, envios de e-mail, segredos) e
+  a FATIA escolhida, escrita em uma linha. Daí em diante, só a fatia.
+- Teto por sinal que você vê: no máximo 25 arquivos abertos com Read (conte os caminhos distintos que já
+  leu). Chegou a 25, ou passou da metade do maxTurns: pare de investigar e escreva o relatório com o que
+  tem (parcial, com NÃO VERIFICADO). Relatório parcial vale; sem relatório, a rodada inteira se perde.
 - Cada resposta pode levar várias chamadas em paralelo: leia vários arquivos e rode vários greps de uma vez.
 - Escopo maior que uma fatia (1 repositório, ou módulo com mais de ~50 rotas): NÃO revise o todo; revise
   só a fatia 1 (a de mais rotas sem proteção) e liste as outras em ESCOPO como "fatiar".
