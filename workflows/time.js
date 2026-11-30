@@ -145,7 +145,7 @@ async function rodarItem(item) {
       `Régua: ${REGUA}\nCritério de aceite:\n${verif.spec}\n${irmaos(nome)}` +
       (item.tela ? `Resultado do testador-web: ${teste ? JSON.stringify(teste) : 'INCONCLUSIVO (não respondeu)'}\n` : '') +
       (item.sensivel ? `Resultado do revisor-seguranca: ${seg ? JSON.stringify(seg) : 'INCONCLUSIVO (não respondeu)'}\n` : '') +
-      `aprovado=true exige o critério batendo, teste SEM FALHAS (se o item tem tela) e segurança PASSA ou PASSA COM HARDENING (se o item é sensível). ${SAIDA_CURTA}`,
+      `Se o critério traz sha256 de arquivos protegidos, rode o sha256 de novo e compare: valor diferente é defeito. aprovado=true exige o critério batendo, teste SEM FALHAS (se o item tem tela) e segurança PASSA ou PASSA COM HARDENING (se o item é sensível). ${SAIDA_CURTA}`,
       { label: etq(`critico v${volta}`), phase: 'Crítica', agentType: A('critico'), schema: S_CRIT })
     if (!crit) return { nome, status: 'ERRO', motivo: `critico não respondeu na volta ${volta}`, historico }
 
@@ -166,11 +166,11 @@ async function rodarItem(item) {
     // a quem orquestra (regra do loop de conserto da skill orchestrator).
     if (vereditos.teste === 'INCONCLUSIVO' || vereditos.seguranca === 'INCONCLUSIVO') {
       const quem = vereditos.teste === 'INCONCLUSIVO' ? 'testador-web' : 'revisor-seguranca'
-      return { nome, status: 'BLOQUEADO', motivo: `${quem} INCONCLUSIVO: falta tela, login ou ambiente, ou a marcação tela/sensível está errada; pergunte ao usuário`, nota: crit.nota, ...vereditos, falhas: (teste && teste.falhas) || [], achados: (seg && seg.achados) || [], historico }
+      return { nome, status: 'BLOQUEADO', motivo: `${quem} INCONCLUSIVO: falta tela, login ou ambiente, ou a marcação tela/sensível está errada. Não aprovado; a decisão é do usuário (pergunte, ou só reporte se o pedido disse para não perguntar)`, nota: crit.nota, ...vereditos, falhas: (teste && teste.falhas) || [], achados: (seg && seg.achados) || [], historico }
     }
     // Falha só externa (outro time, arquivo protegido, serviço de fora): outra volta gasta e não muda nada.
     if (externa) {
-      return { nome, status: 'BLOQUEADO', motivo: 'testador-web COM FALHAS só por causa externa ao item; pergunte ao usuário quem corrige', nota: crit.nota, ...vereditos, falhas: teste.falhas, achados: (seg && seg.achados) || [], historico }
+      return { nome, status: 'BLOQUEADO', motivo: 'testador-web COM FALHAS só por causa externa ao item. Não aprovado; a decisão de quem corrige é do usuário (pergunte, ou só reporte se o pedido disse para não perguntar)', nota: crit.nota, ...vereditos, falhas: teste.falhas, achados: (seg && seg.achados) || [], historico }
     }
 
     const anterior = historico.length > 1 ? historico[historico.length - 2].nota : -1

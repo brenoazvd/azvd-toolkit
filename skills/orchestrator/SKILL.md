@@ -95,8 +95,9 @@ Item novo entrando num loop que já roda: antes do construtor, faça o arranque 
   no Pro: `/config`, linha "Dynamic workflows", ou `"enableWorkflows"` no `settings.json`) ou o modo não a
   expõe (`-p`, sub-agente). Só em sessão interativa avise o usuário, uma vez, em uma linha; em `-p` ou
   sub-agente não avise. Em qualquer caso siga com agentes avulsos na mesma ordem de fases.
-- **Item BLOQUEADO** no resultado do `time` (testador ou revisor INCONCLUSIVO): falta tela, login ou
-  ambiente, ou a marcação `tela`/`sensivel` está errada. Pergunte ao usuário; não rode de novo igual.
+- **Item BLOQUEADO** no resultado do `time` (testador ou revisor INCONCLUSIVO, ou falha só externa ao
+  item): não aprovado. Pergunte ao usuário; se o pedido disse para não perguntar, só reporte o bloqueio e
+  quem corrige. Não rode de novo igual.
 - **Agente avulso** (ferramenta Agent) só para um único agente ou uma conferência pontual.
 - **Teto:** no máximo 2 workflows ao mesmo tempo (B13).
 - **Outros hosts (sem Workflow):** sub-agentes do próprio host, como antes.

@@ -79,6 +79,13 @@ const primeiro = (r) => r.saida.resultados[0]
   assert.equal(primeiro(r).status, 'BLOQUEADO')
 }
 
+// (a8) crítico recebe a ordem de recomparar o sha256 dos protegidos; BLOQUEADO não manda perguntar à força
+{
+  const r = await rodar({ itens: [item({ tela: true })] }, { teste: { resultado: 'COM FALHAS', falhas: ['404 externo'], provas: [], soExternas: true } })
+  assert.match(r.prompts.critico[0], /sha256 de novo/)
+  assert.match(primeiro(r).motivo, /só reporte se o pedido disse para não perguntar/)
+}
+
 // (a7) SEM FALHAS sem falha nenhuma aprova, mesmo com soExternas true por engano
 {
   const r = await rodar({ itens: [item({ tela: true })] }, { teste: { resultado: 'SEM FALHAS', falhas: [], provas: [], soExternas: true } })
