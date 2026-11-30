@@ -29,7 +29,9 @@ liste o resto em NÃO VERIFICADO.
 - **Erro de rede de outro domínio:** o painel do navegador do agente pode não registrar falha de recurso
   externo (CDN, fonte, script de terceiro). Antes de dizer "zero erro de rede", liste os `src` e `href`
   externos da página e confira cada um com Playwright (`page.on('requestfailed')` e `response.status()`)
-  ou `curl -o /dev/null -w "%{http_code}"`. Recurso com 4xx ou 5xx é FALHA, não INCONCLUSIVO.
+  ou `curl -o /dev/null -w "%{http_code}"`. Recurso com 4xx ou 5xx é FALHA, não INCONCLUSIVO. Um 404 é
+  resposta HTTP válida (não dispara `requestfailed`; confira `response.status() >= 400`), e o console pode
+  não mostrar falha de carga de recurso: console vazio não prova rede limpa, a prova é a rede.
 - **A régua não se relaxa por conta própria:** erro que já existia ou que está fora do escopo do item conta
   pela régua literal. Marque como "pré-existente" e diga a pergunta que o usuário precisa responder, mas
   devolva COM FALHAS. Nunca adote sozinho uma exceção da régua para devolver SEM FALHAS.
