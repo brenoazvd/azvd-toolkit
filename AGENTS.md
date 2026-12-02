@@ -6,7 +6,7 @@ Este é o **azvd-toolkit**: um toolkit open-source de skills para trabalhar com 
 
 ## O que é este repo
 
-6 skills adaptativas que qualquer agente (Claude Code, agy, Codex, Cursor, Hermes) pode usar, e 10 sub-agentes (`agents/`) para o Claude Code:
+7 skills adaptativas que qualquer agente (Claude Code, agy, Codex, Cursor, Hermes) pode usar, e 10 sub-agentes (`agents/`) para o Claude Code:
 
 | Skill | Função |
 |---|---|
@@ -16,6 +16,7 @@ Este é o **azvd-toolkit**: um toolkit open-source de skills para trabalhar com 
 | `skills/prompt-blocks` | Protocolo de colheita de blocos de prompt (filtro F1-F5, OKF) + biblioteca B1-B15 |
 | `skills/graph-engineering` | Knowledge graphs + task graphs (orquestração multi-agente), PT-BR |
 | `skills/self-learning` | Colhe lições de sessão e atualiza as skills (com gate de permissão) |
+| `skills/copiloto-reuniao` | Acompanha reunião ao vivo e sopra cartões curtos (respondido automático, pauta); entradas: conector de reuniões, legenda do Meet ou texto colado |
 
 | Agente (`agents/`) | Papel | Categoria de modelo · esforço |
 |---|---|---|

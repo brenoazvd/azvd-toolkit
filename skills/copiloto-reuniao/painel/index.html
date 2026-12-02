@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Cartões da reunião</title>
+<style>
+/* Contraste da palavra do tipo contra --card (WCAG), claro: PERGUNTE 5.82, RESPONDA 6.17, NÚMERO 6.17,
+   ATENÇÃO 5.62, DECIDIDO 6.77, AÇÃO 6.36, IDEIA 6.00. Escuro: 6.53, 7.36, 8.24, 5.97, 6.78, 9.01, 6.41. Meta >= 4.5. */
+:root {
+  --bg: #f4f5f7; --fg: #14171c; --mut: #5b6470; --card: #ffffff; --bd: #d9dde3;
+  --pergunte: #1d5fd1; --responda: #12703a; --numero: #8f5300; --atencao: #c62828;
+  --decidido: #6a3fc2; --acao: #00697a; --ideia: #5b6470;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1216; --fg: #f1f3f6; --mut: #98a2b0; --card: #1a1f26; --bd: #2c333d;
+    --pergunte: #6ea2ff; --responda: #4cc27f; --numero: #f0a93a; --atencao: #ff6b6b;
+    --decidido: #b394ff; --acao: #4dd0e1; --ideia: #98a2b0;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1216; --fg: #f1f3f6; --mut: #98a2b0; --card: #1a1f26; --bd: #2c333d;
+  --pergunte: #6ea2ff; --responda: #4cc27f; --numero: #f0a93a; --atencao: #ff6b6b;
+  --decidido: #b394ff; --acao: #4dd0e1; --ideia: #98a2b0;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body { margin: 0; padding: 16px; background: var(--bg); color: var(--fg); overflow-x: hidden;
+  font: 20px/1.3 system-ui, "Segoe UI", sans-serif; }
+header { display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+  font-size: 14px; color: var(--mut); margin-bottom: 12px; }
+#status.off { color: var(--atencao); font-weight: 700; }
+#pauta { margin-bottom: 14px; }
+#pauta .prog { font-size: 24px; font-weight: 700; }
+#pauta ul { margin: 6px 0 0; padding-left: 22px; font-size: 20px; color: var(--mut); }
+#pauta li { overflow-wrap: anywhere; }
+main, #registros { display: flex; flex-direction: column; gap: 10px; }
+.card { background: var(--card); border: 1px solid var(--bd); border-left: 10px solid var(--c, var(--ideia));
+  border-radius: 8px; padding: 12px 16px; min-width: 0; }
+.topo { display: flex; justify-content: space-between; gap: 12px; }
+.tipo { font-size: 18px; font-weight: 700; color: var(--c, var(--ideia)); letter-spacing: .04em; }
+.hora { font-size: 15px; color: var(--mut); }
+.texto { font-size: 30px; font-weight: 600; line-height: 1.2; margin-top: 4px; overflow-wrap: anywhere; }
+.fonte { font-size: 14px; color: var(--mut); margin-top: 6px; overflow-wrap: anywhere; }
+.PERGUNTE { --c: var(--pergunte); } .RESPONDA { --c: var(--responda); } .NÚMERO { --c: var(--numero); }
+.ATENÇÃO { --c: var(--atencao); } .DECIDIDO { --c: var(--decidido); } .AÇÃO { --c: var(--acao); }
+.IDEIA { --c: var(--ideia); }
+.vazio, .mais { color: var(--mut); font-size: 20px; padding: 12px 4px; }
+.mais { font-weight: 700; padding-top: 0; }
+#registros { margin-top: 18px; }
+#registros h2 { margin: 0; font-size: 14px; font-weight: 700; color: var(--mut); letter-spacing: .06em; text-transform: uppercase; }
+#registros .card { padding: 8px 16px; }
+#registros .texto { font-size: 24px; font-weight: 600; margin-top: 2px; }
+#resp { margin-top: 18px; }
+#resp summary { cursor: pointer; font-size: 18px; color: var(--mut); padding: 6px 0; }
+.feito { display: flex; flex-direction: column; gap: 6px; margin: 6px 0 0; }
+.item { border-left: 6px solid var(--bd); padding: 4px 12px; color: var(--mut); min-width: 0; }
+.item .tipo { font-size: 14px; color: var(--mut); }
+.item .texto { font-size: 18px; font-weight: 400; margin-top: 0; }
+.item .resposta { font-size: 18px; margin-top: 2px; overflow-wrap: anywhere; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header><span>Cartões da reunião</span><span id="status">carregando...</span></header>
+<section id="pauta" hidden></section>
+<main id="lista"></main>
+<section id="registros" hidden></section>
+<details id="resp" hidden><summary id="respSum"></summary><div class="feito" id="respLista"></div></details>
+<script>
+const MAX = 3;                      // cartões à vista
+const MAX_REG = 5;                  // registros (DECIDIDO e NÚMERO)
+const FILA = ["PERGUNTE", "RESPONDA", "ATENÇÃO", "AÇÃO", "IDEIA"];
+const REG = ["DECIDIDO", "NÚMERO"];
+const lista = document.getElementById("lista");
+const status = document.getElementById("status");
+const pautaEl = document.getElementById("pauta");
+const regEl = document.getElementById("registros");
+const resp = document.getElementById("resp");
+const respSum = document.getElementById("respSum");
+const respLista = document.getElementById("respLista");
+let ultimo = "";
+
+function el(tag, cls, txt) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (txt !== undefined) e.textContent = txt;
+  return e;
+}
+
+const venceu = (c, agora) => !!c.expira && agora >= Date.parse(c.expira);   // data inválida: NaN, não vence
+const novoPrimeiro = (a) => a.slice().sort((x, y) => (y.id || 0) - (x.id || 0));
+
+function cartao(c) {
+  const d = el("div", "card " + c.tipo);
+  const topo = el("div", "topo");
+  topo.append(el("span", "tipo", c.tipo), el("span", "hora", c.hora || ""));
+  d.append(topo, el("div", "texto", c.texto || ""));
+  if (c.fonte) d.append(el("div", "fonte", c.fonte));
+  return d;
+}
+
+function respondido(c, vencido) {
+  const d = el("div", "item");
+  d.append(el("div", "tipo", (c.tipo || "") + (vencido ? " · vencido" : " · respondido")),
+           el("div", "texto", c.texto || ""));
+  if (c.resposta) d.append(el("div", "resposta", "resposta: " + c.resposta));
+  return d;
+}
+
+function desenhar(dados, agora) {
+  const cs = Array.isArray(dados.cartoes) ? dados.cartoes : [];
+  const pauta = Array.isArray(dados.pauta) ? dados.pauta : [];
+
+  // Pauta: progresso e o que falta
+  if (pauta.length) {
+    const falta = pauta.filter(p => !p.coberto);
+    const ul = el("ul");
+    falta.forEach(p => ul.append(el("li", "", p.texto || "")));
+    pautaEl.replaceChildren(el("div", "prog", "Pauta " + (pauta.length - falta.length) + " de " + pauta.length), ul);
+    pautaEl.hidden = false;
+  } else pautaEl.hidden = true;
+
+  // À vista: fila aberta (não respondida, não vencida), mais novos primeiro
+  const fila = novoPrimeiro(cs.filter(c => FILA.includes(c.tipo)));
+  const abertos = fila.filter(c => !c.feito && !venceu(c, agora));
+  const nodes = abertos.slice(0, MAX).map(cartao);
+  if (abertos.length > MAX) nodes.push(el("div", "mais", "+" + (abertos.length - MAX) + " pendentes"));
+  if (!nodes.length) nodes.push(el("div", "vazio", "Nada pendente. Os cartões novos aparecem aqui."));
+  lista.replaceChildren(...nodes);
+
+  // Registros: DECIDIDO e NÚMERO ficam fora da fila (sem estado de respondido); vencido some
+  const regs = novoPrimeiro(cs.filter(c => REG.includes(c.tipo) && !venceu(c, agora))).slice(0, MAX_REG);
+  if (regs.length) {
+    regEl.replaceChildren(el("h2", "", "Registros"), ...regs.map(cartao));
+    regEl.hidden = false;
+  } else regEl.hidden = true;
+
+  // Fim: respondidos e vencidos da fila, recolhidos (o <details> é fixo, então o aberto/fechado não se perde)
+  const feitos = fila.filter(c => c.feito);
+  const vencidos = fila.filter(c => !c.feito && venceu(c, agora));
+  respSum.textContent = "(" + feitos.length + ") respondidos" +
+    (vencidos.length ? ", " + vencidos.length + (vencidos.length === 1 ? " vencido" : " vencidos") : "");
+  respLista.replaceChildren(...feitos.map(c => respondido(c, false)), ...vencidos.map(c => respondido(c, true)));
+  resp.hidden = !(feitos.length || vencidos.length);
+}
+
+async function atualizar() {
+  try {
+    const r = await fetch("cartoes.json?t=" + Date.now(), { cache: "no-store" });
+    if (!r.ok) throw new Error(r.status);
+    const txt = await r.text();
+    const dados = JSON.parse(txt);
+    const agora = Date.now();
+    status.className = ""; status.textContent = "última atualização " + new Date(agora).toLocaleTimeString("pt-BR");
+    // refaz só se o arquivo mudou ou se algum cartão venceu desde a última vez
+    const cs = Array.isArray(dados.cartoes) ? dados.cartoes : [];
+    const chave = txt + "|" + cs.filter(c => venceu(c, agora)).map(c => c.id).join(",");
+    if (chave === ultimo) return;
+    ultimo = chave;
+    desenhar(dados, agora);
+  } catch (e) {
+    status.className = "off"; status.textContent = "sem leitura do cartoes.json";
+  }
+}
+atualizar();
+setInterval(atualizar, 2000);
+</script>
+</body>
+</html>

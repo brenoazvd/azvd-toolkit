@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mock da legenda</title>
+<style>
+  :root { color-scheme: light dark; --fg: #1f2328; --bg: #fff; --mut: #656d76; --linha: #d0d7de; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #e6edf3; --bg: #0d1117; --mut: #8b949e; --linha: #30363d; } }
+  body { font: 15px/1.5 system-ui, sans-serif; color: var(--fg); background: var(--bg); margin: 0; padding: 16px; max-width: 720px; }
+  h1 { font-size: 18px; margin: 0 0 4px; }
+  p { color: var(--mut); margin: 0 0 12px; }
+  button { font: inherit; padding: 6px 14px; }
+  [role="region"] { border: 1px solid var(--linha); border-radius: 6px; padding: 8px; margin: 12px 0; min-height: 40px; }
+  .bloco { margin: 6px 0; }
+  .cab { display: flex; align-items: center; gap: 6px; font-weight: 600; font-size: 13px; }
+  .cab img { width: 16px; height: 16px; border-radius: 50%; background: var(--linha); }
+  #log { color: var(--mut); font-size: 13px; padding-left: 20px; }
+</style>
+</head>
+<body>
+<h1>Mock da legenda</h1>
+<p>Legenda inventada, com a mesma estrutura da real. O roteiro avança por passo (<code>window.__proximo()</code>), sem timers.</p>
+<button id="proximo" type="button">Próximo passo</button>
+<div role="region" aria-label="Chat"><div class="bloco"><div class="cab"><div><span>Chat</span></div></div><div class="ygicle">Esta região não é de legenda e nunca deve ser lida.</div></div></div>
+<div id="palco">
+  <div role="region" aria-label="Legendas" tabindex="0">
+    <div class="vazio"></div>
+    <div class="IMKgW"><button type="button">Ir para o fim</button></div>
+  </div>
+</div>
+<ol id="log"></ol>
+
+<script>
+(function () {
+  "use strict";
+  var relogio = new Date(2026, 11, 2, 14, 30, 0).getTime();   // 14:30:00 local, quarta 02/12/2026
+  window.__agora = function () { return new Date(relogio); };
+  window.__avancar = function (ms) { relogio += ms; };
+
+  var palco = document.getElementById("palco");
+  var regiao = palco.querySelector('[role="region"]');
+  var turnos = [];                                             // elementos de bloco, ordem de nascimento
+  var GIF = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
+
+  function criarBloco(quem, texto) {                           // [div(img + div > span.NWpY1d)] + [div.ygicle]
+    var b = document.createElement("div"), cab = document.createElement("div"), img = document.createElement("img");
+    var nome = document.createElement("div"), span = document.createElement("span"), fala = document.createElement("div");
+    b.className = "bloco"; cab.className = "cab"; span.className = "NWpY1d"; fala.className = "ygicle";
+    img.src = GIF; img.alt = "";
+    span.textContent = quem; fala.textContent = texto;
+    nome.appendChild(span); cab.appendChild(img); cab.appendChild(nome);
+    b.appendChild(cab); b.appendChild(fala);
+    return b;
+  }
+  function inserir(b) { regiao.insertBefore(b, regiao.querySelector(".IMKgW")); turnos.push(b); return b; }
+  function dizer(b, texto) { b.querySelector(".ygicle").textContent = texto; }
+  function dados(b) { return [b.querySelector(".NWpY1d").textContent, b.querySelector(".ygicle").textContent]; }
+
+  var a0, v1, b2, a3, b4, a5;
+  var passos = [
+    ["Pessoa A abre o turno (etapa 1 de 3)", function () { a0 = inserir(criarBloco("Pessoa A", "Bom dia, vamos começar")); }],
+    ["pausa de 6 s", function () { window.__avancar(6000); }],
+    ["Pessoa A continua o mesmo bloco (etapa 2 de 3)", function () { dizer(a0, "Bom dia, vamos começar a reunião de hoje"); }],
+    ["pausa de 8 s", function () { window.__avancar(8000); }],
+    ["Pessoa A continua o mesmo bloco (etapa 3 de 3)", function () { dizer(a0, "Bom dia, vamos começar a reunião de hoje com o orçamento."); }],
+    ["Você abre um turno", function () { v1 = inserir(criarBloco("Você", "Pessoal, hoje eu preciso fechar o prazo")); }],
+    ["correção para trás: fechar vira fechamos", function () { dizer(v1, "Pessoal, hoje nós fechamos o prazo"); }],
+    ["Você continua depois da correção", function () { dizer(v1, "Pessoal, hoje nós fechamos o prazo com todo mundo"); }],
+    ["troca de falante: Pessoa B abre bloco novo", function () { b2 = inserir(criarBloco("Pessoa B", "Eu acho que dá, só preciso confirmar com o time.")); }],
+    ["Pessoa A diz Certo. (1a vez)", function () { a3 = inserir(criarBloco("Pessoa A", "Certo.")); }],
+    ["Pessoa B abre um turno", function () { b4 = inserir(criarBloco("Pessoa B", "Posso cobrir a parte do preço")); }],
+    ["correção para trás: preço vira prazo", function () { dizer(b4, "Posso cobrir a parte do prazo."); }],
+    ["Pessoa A diz Certo. (2a vez, a 1a ainda no DOM)", function () { a5 = inserir(criarBloco("Pessoa A", "Certo.")); }],
+    ["redesenho: blocos antigos removidos e reinseridos como elementos novos", function () {
+      var copias = turnos.map(function (b) { var d = dados(b); return criarBloco(d[0], d[1]); });
+      turnos.forEach(function (b) { b.remove(); });
+      turnos = [];
+      copias.forEach(inserir);
+    }],
+    ["pausa de 3 s", function () { window.__avancar(3000); }],
+    ["região recriada com os blocos antigos e um bloco novo", function () {
+      var antigos = turnos.map(dados);
+      regiao.remove();
+      regiao = document.createElement("div");
+      regiao.setAttribute("role", "region"); regiao.setAttribute("aria-label", "Legendas"); regiao.setAttribute("tabindex", "0");
+      regiao.innerHTML = '<div class="vazio"></div><div class="IMKgW"><button type="button">Ir para o fim</button></div>';
+      palco.appendChild(regiao);
+      turnos = [];
+      antigos.forEach(function (d) { inserir(criarBloco(d[0], d[1])); });
+      inserir(criarBloco("Você", "Fechado, então fica combinado para sexta."));
+    }]
+  ];
+
+  window.__passos = passos.map(function (p) { return p[1]; });
+  var descricoes = passos.map(function (p) { return p[0]; });
+  var proximo = 0, logEl = document.getElementById("log");
+  window.__proximo = function () {                              // executa o proximo passo e devolve a descricao (null no fim)
+    if (proximo >= window.__passos.length) return null;
+    window.__passos[proximo]();
+    var d = descricoes[proximo++], li = document.createElement("li");
+    li.textContent = d; logEl.appendChild(li);
+    return d;
+  };
+  document.getElementById("proximo").addEventListener("click", function () { window.__proximo(); });
+
+  window.__esperado = {
+    turnos: [
+      { quem: "Pessoa A", texto: "Bom dia, vamos começar a reunião de hoje com o orçamento." },
+      { quem: "Você", texto: "Pessoal, hoje nós fechamos o prazo com todo mundo" },
+      { quem: "Pessoa B", texto: "Eu acho que dá, só preciso confirmar com o time." },
+      { quem: "Pessoa A", texto: "Certo." },
+      { quem: "Pessoa B", texto: "Posso cobrir a parte do prazo." },
+      { quem: "Pessoa A", texto: "Certo." },
+      { quem: "Você", texto: "Fechado, então fica combinado para sexta." }
+    ],
+    correcoes: 2,
+    blocosLixo: 0
+  };
+})();
+</script>
+</body>
+</html>
