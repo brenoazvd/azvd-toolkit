@@ -26,16 +26,20 @@ Toda chamada: `python -I scripts/cartao.py --pasta DIR ...`. `--pasta DIR` é **
 - `--feito ID ["resposta curta"]`: marca respondido.
 - `--tirar ID [ID...]`: remove cartões.
 - `--pauta "item" ["item"...]`: substitui a pauta toda.
-- `--coberto N [N...]`: marca item da pauta coberto (posição 1-based).
+- `--coberto N [N...]`: marca item da pauta coberto (posição 1-based), só se decidido ou respondido (ver Pauta em Regras de precisão).
 
 ## Regras de precisão
 
 - No máximo 1 cartão por janela de 60 s; pergunta direta ao usuário fura a fila.
+- **Um cartão por dúvida**: cada cartão carrega uma dúvida só; duas perguntas diferentes viram dois cartões (o segundo espera a janela de 60 s, ou a pergunta direta fura a fila). Nunca juntar ("Prazo e custo mensal"): se a fala responde só uma metade, o cartão não fecha com prova e fica aberto ou fecha pela metade. Vale para AÇÃO: uma ação, um dono e prazo.
+- **Pauta**: item só é coberto (`--coberto`) quando foi decidido ou respondido; a palavra aparecer na fala não basta. Item com AÇÃO ou pergunta em aberto sobre ele (`--pendentes`) continua aberto. Antes de dizer "pauta toda coberta" ou soltar "Faltam N itens", cruze com `--pendentes`.
+- **Transcrição duvidosa**: frase estranha, condição ("se", "caso") ou número vindo da transcrição pode estar errado. No cartão, no "O que eu perdi?" e na ata, escreva "(transcrição duvidosa)" em vez de afirmar; o marcador conta nas 14 palavras do cartão (ou fica na fonte). Na ata, número e condição soltos vão para "Não confirmado"; uma decisão com número duvidoso continua em "Decisões", marcada "(conferir)", para não sumir (visto na simulação: a decisão saiu da lista e a ata disse "nenhuma decisão"). Não marque quando o próprio usuário disse a condição ou o número, ou quando outra fala já o confirmou.
 - Antes de criar, confira `--pendentes` e `--listar`; resolvida na fala vira `--feito`.
 - **Respondido com prova**: só `--feito` quando a fala nova contém a resposta; a resposta curta é a evidência (até 14 palavras, com a hora, ex.: "14:32 prazo sexta"). Na dúvida, fica pendente. Menção posterior ao tema não resolve sozinha.
 - **ATENÇÃO** sempre com `--validade` é regra do agente; o script não força.
 - **RESPONDA** dispara com pergunta citando o nome do usuário (pista explícita) ou pergunta direta logo depois da fala dele (pista implícita). O benchmark Meeting Delegate (https://arxiv.org/html/2502.04376v1) distingue pista explícita e implícita; a regra do implícito "pergunta direta logo depois da fala dele" é decisão de projeto desta skill, como a de pauta e ata.
-- **Painel de relance**: uma informação principal por zona, cor sempre junto da palavra (o tipo escrito), nada de parágrafo; sem som nesta versão. São regras de projeto desta skill. A página citada em "Pesquisa adicional" sustenta só o princípio de informação de relance, sem pedir foco, em que a pista ignorada fica passiva.
+- **Painel de relance**: uma informação principal por zona, cor sempre junto da palavra (o tipo escrito), nada de parágrafo; som só no fone escolhido, opcional. São regras de projeto desta skill. A página citada em "Pesquisa adicional" sustenta só o princípio de informação de relance, sem pedir foco, em que a pista ignorada fica passiva.
+- **Cartão falado no fone** (opcional, só em (d)): só o RESPONDA de pergunta direta ao usuário, em até 14 palavras, e só no fone que ele escolheu; nunca em alto-falante. O painel continua sendo a fonte: o cartão falado é cópia, não substitui. Detalhe em `references/entradas.md`.
 - "Faltam N itens da pauta" nos últimos 10 min, como aviso passivo no painel.
 - Sem fonte, o cartão diz "não sei, confirmo depois".
 - Padrão de mercado que seguimos: detectar a pergunta e resolver a pendência (fechar o ciclo), em vez de despejar resumo contínuo.

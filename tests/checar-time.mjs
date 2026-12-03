@@ -98,6 +98,11 @@ const primeiro = (r) => r.saida.resultados[0]
   assert.equal(primeiro(r).status, 'APROVADO')
   assert.equal(primeiro(r).seguranca, 'PASSA COM HARDENING')
   assert.match(r.prompts.juiz[0], /PASSA COM HARDENING/)
+  // o revisor recebe a especificação e o relato do construtor (escopo explícito)
+  assert.match(r.prompts['revisor-seguranca'][0], /spec final/)
+  assert.match(r.prompts['revisor-seguranca'][0], /feito/)
+  // o juiz recebe o relato do construtor (prova dos checks)
+  assert.match(r.prompts.juiz[0], /relato/)
 }
 
 // (b) sensivel:true com BLOQUEIA não aprova, mesmo com crítico aprovado=true

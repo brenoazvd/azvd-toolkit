@@ -6,3 +6,11 @@ __pycache__/
 RULES.md
 MAINTENANCE.md
 CONTEXT.md
+
+# saídas de execução das skills (áudio, legenda, roteiro, estado do painel)
+*.wav
+*.srt
+roteiro.json
+cartoes.json
+transcricao-bruta.txt
+soprados.txt

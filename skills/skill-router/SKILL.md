@@ -47,6 +47,7 @@ outros pedidos.
 | qual modelo e nível de esforço usar em cada agente/papel; vale sub-agente?; reduzir custo de tokens | `orchestrator` §2 → bloco `prompt-blocks/blocks/b11-roteamento-modelos.md` (e `b13-orcamento-tokens.md` para medir) |
 | classificar, filtrar ou ranquear muitos itens (≥ 20) gastando pouco | agente `triador` (regra: bloco `b11-roteamento-modelos.md`, pergunta 1) |
 | acompanhar reunião ao vivo, soprar cartões, fechar a ata | `copiloto-reuniao` |
+| narrar vídeo, gerar fala local de um texto, legenda com os tempos da narração | `narracao-local` |
 | acrescentar item novo num loop de construção que já roda | bloco `b12-gauntlet-loop.md`, seção "Item novo no meio do loop" |
 
 ## Regras

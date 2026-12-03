@@ -135,7 +135,9 @@ async function rodarItem(item) {
 
     const seg = item.sensivel
       ? await agent(
-          `Revise a segurança do item "${nome}" (escopo: o que o construtor mudou nesta volta).\n${SAIDA_CURTA}`,
+          // Escopo explícito: sem a especificação e os arquivos tocados, o revisor não acha o item e devolve INCONCLUSIVO (run real de 02/12).
+          `Revise a segurança do item "${nome}". Escopo: os arquivos e mudanças desta volta, descritos abaixo; abra cada arquivo citado.\n` +
+          `Especificação do item:\n${verif.spec}\nO que o construtor relatou (arquivos tocados e checks):\n${String(construcao).slice(0, 2000)}\n${SAIDA_CURTA}`,
           { label: etq(`revisor-seguranca v${volta}`), phase: 'Segurança', agentType: A('revisor-seguranca'), schema: S_SEG })
       : null
 
@@ -204,7 +206,9 @@ const resultados = saidas.map((r, i) => r || { nome: ITENS[i].nome, status: 'ERR
 
 const juizo = await agent(
   `Julgue o conjunto entregue para o objetivo: ${OBJETIVO}\nRégua: ${REGUA}\n` +
-  `Resultado por item:\n${JSON.stringify(resultados.map(({ historico, ...r }) => r), null, 1)}\n` +
+  // O juiz só lê: sem o relato do construtor (checks rodados e saída) ele reprova por "falta de prova" (run real de 02/12).
+  `Resultado por item (relato = o que o construtor rodou na última volta):\n${JSON.stringify(resultados.map(({ historico, ...r }) =>
+    (historico && historico.length ? { ...r, relato: historico[historico.length - 1].construcao } : r)), null, 1)}\n` +
   `Abra os arquivos entregues antes de decidir. ${SAIDA_CURTA}`,
   { label: 'juiz do conjunto', phase: 'Juiz', agentType: A('juiz'), schema: S_JUIZ })
 

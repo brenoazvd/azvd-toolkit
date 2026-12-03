@@ -6,7 +6,7 @@ Este é o **azvd-toolkit**: um toolkit open-source de skills para trabalhar com 
 
 ## O que é este repo
 
-7 skills adaptativas que qualquer agente (Claude Code, agy, Codex, Cursor, Hermes) pode usar, e 10 sub-agentes (`agents/`) para o Claude Code:
+8 skills adaptativas que qualquer agente (Claude Code, agy, Codex, Cursor, Hermes) pode usar, e 10 sub-agentes (`agents/`) para o Claude Code:
 
 | Skill | Função |
 |---|---|
@@ -16,7 +16,8 @@ Este é o **azvd-toolkit**: um toolkit open-source de skills para trabalhar com 
 | `skills/prompt-blocks` | Protocolo de colheita de blocos de prompt (filtro F1-F5, OKF) + biblioteca B1-B15 |
 | `skills/graph-engineering` | Knowledge graphs + task graphs (orquestração multi-agente), PT-BR |
 | `skills/self-learning` | Colhe lições de sessão e atualiza as skills (com gate de permissão) |
-| `skills/copiloto-reuniao` | Acompanha reunião ao vivo e sopra cartões curtos (respondido automático, pauta); entradas: conector de reuniões, legenda do Meet ou texto colado |
+| `skills/copiloto-reuniao` | Acompanha reunião ao vivo e sopra cartões curtos (respondido automático, pauta); entradas: conector de reuniões, legenda do Meet, texto colado ou áudio do computador (sem bot) |
+| `skills/narracao-local` | Narração de vídeo com voz local (Piper), sem custo e sem GPU: wav por frase, narração inteira, legenda .srt e receitas de ffmpeg |
 
 | Agente (`agents/`) | Papel | Categoria de modelo · esforço |
 |---|---|---|
@@ -56,6 +57,9 @@ Este é o **azvd-toolkit**: um toolkit open-source de skills para trabalhar com 
    (`haiku`/`sonnet`/`opus` = leve/forte/mais forte), porque sem ele o agente herda o modelo da sessão
    e o custo dispara. No texto dos agentes continua genérico. Quem quiser outro modelo sobrescreve com
    um arquivo de mesmo nome em `~/.claude/agents/` (tem precedência sobre o plugin).
+   **Exceção 2:** identificador que uma API externa exige no código (ex.: o modelo de transcrição e o
+   endpoint da Groq em `skills/copiloto-reuniao/scripts/ouvir-audio.py`) fica no código e no teste que o
+   confere; no texto das skills, só a categoria ("modelo de transcrição da Groq").
 3. **Idioma principal: PT-BR.** Skills, blocos e README em português brasileiro.
 4. **Um bloco = um arquivo em `blocks/`.** `SKILL.md` é catálogo — nunca cresce com conteúdo de bloco novo.
 5. **Blocos novos exigem permissão** — mesmo em `blocks/` quanto em `blocks/local/`. Editar

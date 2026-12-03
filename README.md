@@ -1,6 +1,6 @@
 # azvd-toolkit
 
-Toolkit open-source de **skills para IA** (MIT): 7 skills adaptativas + 10 agentes que funcionam em qualquer
+Toolkit open-source de **skills para IA** (MIT): 8 skills adaptativas + 10 agentes que funcionam em qualquer
 ecossistema multi-agente, dos comerciais (Claude Code, Codex, Cursor) aos open source (Kiro,
 OpenClaw, Antigravity/agy, Hermes), entre outros. Elas cobrem **orquestração**, **prompt
 engineering**, **graph engineering** e **auto-aprendizado**, e foram validadas em campo (não são
@@ -8,7 +8,7 @@ teoria).
 
 > Cada skill é pequena, adaptável e composável. Funciona com qualquer modelo. Faça delas as suas.
 
-## As 7 skills
+## As 8 skills
 
 | Skill | O que faz | Trigger |
 |---|---|---|
@@ -18,7 +18,8 @@ teoria).
 | `prompt-blocks` | **Biblioteca de blocos** de prompt comprovados, cada um com a lição de incidente que o originou | `/prompt-blocks` |
 | `graph-engineering` | **Knowledge graphs** (pipeline de 9 etapas) + **task graphs** (orquestração multi-agente: fan-out, diamond, gate humano) | `/graph-engineering` |
 | `self-learning` | **A skill que se adapta**: colhe lições da sessão e as transforma em blocos/linhas/rotas novas nas outras skills | `/self-learning` |
-| `copiloto-reuniao` | **Acompanha reunião ao vivo**: lê a fala (conector de reuniões, legenda do Meet ou texto colado) e sopra cartões curtos num painel; dúvida respondida sai sozinha, pauta com progresso, ata no fim | `/copiloto-reuniao` |
+| `copiloto-reuniao` | **Acompanha reunião ao vivo**: lê a fala (conector de reuniões, legenda do Meet, texto colado ou áudio do computador, sem bot) e sopra cartões curtos num painel; dúvida respondida sai sozinha, pauta com progresso, ata no fim | `/copiloto-reuniao` |
+| `narracao-local` | **Narra vídeos com voz local** (Piper, de graça e sem GPU): gera wav por frase, a narração inteira, a legenda .srt com os tempos certos e receitas de ffmpeg para montar | `/narracao-local` |
 
 ## Os 10 agentes (Claude Code)
 
@@ -102,7 +103,7 @@ npx skills add brenoazvd/azvd-toolkit -g
 npx skills add brenoazvd/azvd-toolkit -g -a claude-code
 ```
 
-O instalador mostra as 7 skills e em quais agentes instalar.
+O instalador mostra as 8 skills e em quais agentes instalar.
 
 </details>
 
