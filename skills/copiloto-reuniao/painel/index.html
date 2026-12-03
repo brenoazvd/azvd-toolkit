@@ -43,7 +43,7 @@ main, #registros { display: flex; flex-direction: column; }
 .card { padding: 10px 12px; margin: 0 -12px; border-radius: 4px; min-width: 0;
   transition: background-color .6s ease-out; }
 .card.novo { background-color: var(--hl); transition: none; }
-.topo { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; }
+.topo { display: flex; align-items: center; gap: 12px; font-size: 14px; }
 .tipo { display: inline-flex; align-items: center; font-size: 14px; font-weight: 700; letter-spacing: .04em; color: var(--soft); }
 .PERGUNTE .tipo::before, .RESPONDA .tipo::before, .AÇÃO .tipo::before, .ATENÇÃO .tipo::before {
   content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; margin-right: 8px; background: var(--marca); }
@@ -191,9 +191,10 @@ function desenhar(dados, agora, primeira) {
 let ultimaOk = null;                // hora da última leitura boa, para dizer desde quando parou
 function saude(ok) {
   if (ok) ultimaOk = new Date();
-  const desde = ultimaOk ? " desde " + ultimaOk.toTimeString().slice(0, 5) : "";
   statusEl.hidden = ok;
-  statusEl.textContent = ok ? "" : "Painel parado" + desde + ". Os cartões podem estar velhos.";
+  statusEl.textContent = ok ? "" : ultimaOk
+    ? "Painel parado desde " + ultimaOk.toTimeString().slice(0, 5) + ". Os cartões podem estar velhos."
+    : "Painel sem dados. Confira se a leitura da reunião começou.";
   ponto.className = ok ? "" : "off";
   const msg = ok ? "leitura em dia" : "painel parado";
   ponto.title = msg;
