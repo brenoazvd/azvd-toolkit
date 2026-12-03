@@ -14,3 +14,6 @@ roteiro.json
 cartoes.json
 transcricao-bruta.txt
 soprados.txt
+
+# críticas e estado local da skill impeccable
+.impeccable/

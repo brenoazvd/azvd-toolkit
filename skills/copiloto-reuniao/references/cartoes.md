@@ -12,7 +12,7 @@
 | IDEIA | sugestão rara, só se couber na pauta | baixa |
 | AÇÃO | ação sem dono ou prazo ("Quem assume e até quando?") | média |
 
-Formato: **até 14 palavras** no corpo e **fonte curta** (arquivo, documento, "fala de 14:32"). O script corta em 14 (texto do cartão e resposta do `--feito`) e avisa no stderr. Tipos com ou sem acento, qualquer caixa. Pendentes são só PERGUNTE, RESPONDA e AÇÃO. Sem nome de terceiro nem dado pessoal literal (B15 do `prompt-blocks`).
+Formato: **até 14 palavras** no corpo e **fonte curta** (arquivo, documento, "fala de 14:32"). O script corta em 14 (texto do cartão e resposta do `--feito`), termina o corte com "…" e avisa no stderr. Tipos com ou sem acento, qualquer caixa. Pendentes são só PERGUNTE, RESPONDA e AÇÃO. Sem nome de terceiro nem dado pessoal literal (B15 do `prompt-blocks`).
 
 ## Comandos do `cartao.py`
 

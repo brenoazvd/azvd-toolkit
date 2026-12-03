@@ -104,6 +104,7 @@ def cortar(texto, o):
     if len(p) > MAX_PALAVRAS:
         print(f"AVISO: {o} com {len(p)} palavras, cortado em {MAX_PALAVRAS}", file=sys.stderr)
         p = p[:MAX_PALAVRAS]
+        p[-1] += "…"  # quem lê de relance vê que foi cortado; colado na palavra, segue em 14
     return " ".join(p)
 
 

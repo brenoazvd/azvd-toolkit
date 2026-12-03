@@ -5,14 +5,14 @@
   },
   "metadata": {
     "description": "Toolkit pessoal: orquestração de prompts, blocos comprovados e graph engineering",
-    "version": "0.11.0"
+    "version": "0.11.1"
   },
   "plugins": [
     {
       "name": "azvd-toolkit",
       "source": "./",
       "description": "8 skills (orchestrator, prompt-forge, prompt-blocks, graph-engineering, self-learning, skill-router, copiloto-reuniao, narracao-local) + 10 agentes + workflow time (só Claude Code)",
-      "version": "0.11.0",
+      "version": "0.11.1",
       "author": {
         "name": "brenoazvd"
       },

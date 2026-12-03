@@ -168,7 +168,9 @@ with tempfile.TemporaryDirectory() as base:
     p8 = nova(base, "p8")
     cod, _, err = run(p8, "IDEIA", " ".join(f"w{i}" for i in range(20)))
     assert cod == 0 and "AVISO" in err
-    assert estado(p8)["cartoes"][0]["texto"] == " ".join(f"w{i}" for i in range(14))
+    assert estado(p8)["cartoes"][0]["texto"] == " ".join(f"w{i}" for i in range(14)) + "…"
+    assert run(p8, "IDEIA", " ".join(f"z{i}" for i in range(14)))[0] == 0
+    assert not estado(p8)["cartoes"][-1]["texto"].endswith("…")  # 14 exatas: sem corte
     for entrada, canon in (("NUMERO", "NÚMERO"), ("atencao", "ATENÇÃO"), ("Acao", "AÇÃO"), ("ação", "AÇÃO"), ("decidido", "DECIDIDO")):
         assert run(p8, entrada, "texto de " + entrada)[0] == 0
         assert estado(p8)["cartoes"][-1]["tipo"] == canon, entrada
