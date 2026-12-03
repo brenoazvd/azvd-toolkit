@@ -29,12 +29,12 @@
 }
 * { box-sizing: border-box; }
 html { background: var(--bg); }
-body { margin: 0; padding: 16px; background: var(--bg); color: var(--fg);
+body { margin: 0 auto; max-width: 56rem; padding: 16px; background: var(--bg); color: var(--fg);
   font: 20px/1.4 system-ui, "Segoe UI", sans-serif; }
-header { display: flex; justify-content: space-between; align-items: center; gap: 12px;
+header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
   font-size: 14px; color: var(--mut); margin-bottom: 8px; }
 .saude { display: flex; align-items: center; gap: 8px; min-width: 0; }
-#status { color: var(--atencao); font-weight: 700; overflow-wrap: anywhere; }
+#status { color: var(--atencao); font-size: 20px; font-weight: 700; overflow-wrap: anywhere; }
 #ponto { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--mut); }
 #ponto.off { background: var(--atencao); }
 #pauta { margin: 0 0 12px; font-size: 14px; color: var(--mut); overflow-wrap: anywhere; }
@@ -74,7 +74,7 @@ main, #registros { display: flex; flex-direction: column; }
 <body>
 <header><span>Cartões da reunião</span>
   <span class="saude"><span id="status" role="status" hidden></span><span id="ponto" role="img" aria-label="leitura em dia" title="leitura em dia"></span></span></header>
-<section id="pauta" hidden></section>
+<section id="pauta" aria-label="Pauta" hidden></section>
 <main id="lista"></main>
 <section id="registros" hidden></section>
 <details id="resp" hidden><summary id="respSum"></summary><div class="feito" id="respLista"></div></details>
@@ -151,9 +151,11 @@ function desenhar(dados, agora, primeira) {
   // À vista: fila aberta (não respondida, não vencida), mais novos primeiro
   const fila = novoPrimeiro(cs.filter(c => FILA.includes(c.tipo)));
   const abertos = fila.filter(c => !c.feito && !venceu(c, agora));
-  // ATENÇÃO aberta (a mais nova) sobe para o cartão grande: risco nunca fica pequeno
-  const atencao = abertos.find(c => c.tipo === "ATENÇÃO");
-  const mostrados = (atencao ? [atencao, ...abertos.filter(c => c !== atencao)] : abertos).slice(0, MAX);
+  // ATENÇÃO aberta vem antes (a mais nova no cartão grande): risco nunca fica pequeno nem escondido
+  const ehAtencao = c => c.tipo === "ATENÇÃO";
+  const ordem = [...abertos.filter(ehAtencao), ...abertos.filter(c => !ehAtencao(c))];
+  const mostrados = ordem.slice(0, MAX);
+  const escondidos = ordem.slice(MAX);
   // Registros: DECIDIDO e NÚMERO ficam fora da fila (sem estado de respondido); vencido some
   const regs = novoPrimeiro(cs.filter(c => REG.includes(c.tipo) && !venceu(c, agora))).slice(0, MAX_REG);
 
@@ -165,7 +167,10 @@ function desenhar(dados, agora, primeira) {
 
   const nodes = mostrados.map(cartao);
   if (nodes.length) nodes[0].classList.add("hero");
-  if (abertos.length > MAX) nodes.push(el("div", "mais", "+" + (abertos.length - MAX) + " pendentes"));
+  if (escondidos.length) {
+    const atn = escondidos.filter(ehAtencao).length;
+    nodes.push(el("div", "mais", "+" + contar(escondidos.length, "pendente", "pendentes") + (atn ? " (" + contar(atn, "ATENÇÃO", "ATENÇÕES") + ")" : "")));
+  }
   if (!nodes.length) nodes.push(el("div", "vazio", "Nada pendente. Os cartões novos aparecem aqui."));
   lista.replaceChildren(...nodes);
 
@@ -183,9 +188,12 @@ function desenhar(dados, agora, primeira) {
   resp.hidden = !(feitos.length || vencidos.length);
 }
 
+let ultimaOk = null;                // hora da última leitura boa, para dizer desde quando parou
 function saude(ok) {
+  if (ok) ultimaOk = new Date();
+  const desde = ultimaOk ? " desde " + ultimaOk.toTimeString().slice(0, 5) : "";
   statusEl.hidden = ok;
-  statusEl.textContent = ok ? "" : "painel parado: confira a leitura";
+  statusEl.textContent = ok ? "" : "Painel parado" + desde + ". Os cartões podem estar velhos.";
   ponto.className = ok ? "" : "off";
   const msg = ok ? "leitura em dia" : "painel parado";
   ponto.title = msg;
